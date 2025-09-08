@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-4">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">علاج جديد</h5>
+        <form method="post">
+          {{ form.hidden_tag() }}
+          {% for field in [form.treatment_id, form.visit_id, form.patient_id, form.fdi, form.procedure_id, form.pre_tooth_status, form.details, form.anesthesia, form.qty_surfaces, form.agreed_price, form.discount, form.total_after_discount, form.provider] %}
+            <div class="mb-2">
+              {{ field.label(class="form-label") }}
+              {{ field(class="form-control") }}
+            </div>
+          {% endfor %}
+          {{ form.submit(class="btn btn-success w-100") }}
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">قائمة العلاجات</h5>
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <thead><tr><th>ID</th><th>الزيارة</th><th>المريض</th><th>السن</th><th>الإجراء</th><th>الإجمالي</th></tr></thead>
+            <tbody>
+              {% for r in rows %}
+                <tr><td>{{r.treatment_id}}</td><td>{{r.visit_id}}</td><td>{{r.patient_id}}</td><td>{{r.fdi}}</td><td>{{r.procedure_id}}</td><td>{{"%.0f"|format(r.total_after_discount or 0)}}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

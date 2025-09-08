@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-4">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">موعد جديد</h5>
+        <form method="post">
+          {{ form.hidden_tag() }}
+          {% for field in [form.appointment_id, form.patient_id, form.appt_date, form.appt_time, form.provider, form.reason, form.status] %}
+            <div class="mb-2">
+              {{ field.label(class="form-label") }}
+              {{ field(class="form-control") }}
+            </div>
+          {% endfor %}
+          {{ form.submit(class="btn btn-success w-100") }}
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">قائمة المواعيد</h5>
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <thead><tr><th>ID</th><th>المريض</th><th>التاريخ</th><th>الوقت</th><th>الطبيب</th><th>الحالة</th><th>السبب</th></tr></thead>
+            <tbody>
+              {% for r in rows %}
+                <tr>
+                  <td>{{r.appointment_id}}</td>
+                  <td>{{r.patient_id}}</td>
+                  <td>{{r.appt_date}}</td>
+                  <td>{{r.appt_time}}</td>
+                  <td>{{r.provider or ""}}</td>
+                  <td>{{r.status or ""}}</td>
+                  <td>{{r.reason or ""}}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-4">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">دفعة جديدة</h5>
+        <form method="post">
+          {{ form.hidden_tag() }}
+          {% for field in [form.payment_id, form.patient_id, form.visit_id, form.pay_date, form.method, form.amount, form.currency, form.notes] %}
+            <div class="mb-2">
+              {{ field.label(class="form-label") }}
+              {{ field(class="form-control") }}
+            </div>
+          {% endfor %}
+          {{ form.submit(class="btn btn-success w-100") }}
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">قائمة الدفعات</h5>
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <thead><tr><th>ID</th><th>المريض</th><th>الزيارة</th><th>التاريخ</th><th>المبلغ</th></tr></thead>
+            <tbody>
+              {% for r in rows %}
+                <tr><td>{{r.payment_id}}</td><td>{{r.patient_id}}</td><td>{{r.visit_id or ""}}</td><td>{{r.pay_date}}</td><td>{{"%.0f"|format(r.amount or 0)}} {{r.currency or ""}}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

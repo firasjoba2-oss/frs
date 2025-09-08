@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-4">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">مريض جديد</h5>
+        <form method="post">
+          {{ form.hidden_tag() }}
+          {% for field in [form.patient_id, form.full_name, form.birth_date, form.gender, form.phone, form.email, form.address, form.medical_notes, form.external_id] %}
+            <div class="mb-2">
+              {{ field.label(class="form-label") }}
+              {{ field(class="form-control") }}
+            </div>
+          {% endfor %}
+          {{ form.submit(class="btn btn-success w-100") }}
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">قائمة المرضى</h5>
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <thead><tr><th>ID</th><th>الاسم</th><th>الهاتف</th><th>ملاحظات</th></tr></thead>
+            <tbody>
+              {% for r in rows %}
+                <tr><td>{{r.patient_id}}</td><td>{{r.full_name}}</td><td>{{r.phone or ""}}</td><td>{{r.medical_notes or ""}}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-4">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">رفع صور/أشعة</h5>
+        <form method="post" enctype="multipart/form-data">
+          {{ form.hidden_tag() }}
+          {% for field in [form.file_id, form.patient_id, form.visit_id, form.file_type, form.description] %}
+            <div class="mb-2">
+              {{ field.label(class="form-label") }}
+              {{ field(class="form-control") }}
+            </div>
+          {% endfor %}
+          <div class="mb-2">
+            <label class="form-label">اختر ملف</label>
+            <input type="file" name="file" class="form-control" required>
+          </div>
+          {{ form.submit(class="btn btn-success w-100") }}
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">الملفات المرفوعة</h5>
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <thead><tr><th>ID</th><th>المريض</th><th>الزيارة</th><th>النوع</th><th>الوصف</th><th>رابط</th></tr></thead>
+            <tbody>
+              {% for r in rows %}
+                <tr>
+                  <td>{{r.file_id}}</td>
+                  <td>{{r.patient_id}}</td>
+                  <td>{{r.visit_id or ""}}</td>
+                  <td>{{r.file_type or ""}}</td>
+                  <td>{{r.description or ""}}</td>
+                  <td><a href="{{r.link_or_path}}" target="_blank">فتح</a></td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
